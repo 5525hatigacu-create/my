@@ -239,7 +239,7 @@ function App() {
                       <div>
                         <Label htmlFor="subcategory">Подкатегория</Label>
                         <Select
-                          value={formData.subcategory}
+                          value={formData.subcategory || undefined}
                           onValueChange={(value) => setFormData({...formData, subcategory: value})}
                         >
                           <SelectTrigger>
