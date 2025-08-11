@@ -57,9 +57,9 @@ function App() {
     try {
       const params = new URLSearchParams();
       if (searchTerm) params.append('search', searchTerm);
-      if (selectedCategory) params.append('category', selectedCategory);
-      if (selectedSubcategory) params.append('subcategory', selectedSubcategory);
-      if (selectedCity) params.append('city', selectedCity);
+      if (selectedCategory && selectedCategory !== 'all') params.append('category', selectedCategory);
+      if (selectedSubcategory && selectedSubcategory !== 'all') params.append('subcategory', selectedSubcategory);
+      if (selectedCity && selectedCity !== 'all') params.append('city', selectedCity);
       if (minPrice) params.append('min_price', minPrice);
       if (maxPrice) params.append('max_price', maxPrice);
 
