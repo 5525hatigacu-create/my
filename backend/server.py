@@ -147,7 +147,10 @@ async def get_listings(
     listings = []
     
     for doc in cursor:
-        doc["id"] = doc.pop("_id", doc.get("id"))
+        # Convert MongoDB ObjectId to string if present
+        if "_id" in doc:
+            doc.pop("_id")  # Remove MongoDB _id
+        # Use the UUID id that was stored during creation
         listings.append(ListingResponse(**doc))
     
     return listings
