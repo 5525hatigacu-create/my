@@ -170,7 +170,10 @@ async def get_listing(listing_id: str):
     )
     listing["views"] += 1
     
-    listing["id"] = listing.pop("_id", listing.get("id"))
+    # Convert MongoDB ObjectId to string if present
+    if "_id" in listing:
+        listing.pop("_id")  # Remove MongoDB _id
+    # Use the UUID id that was stored during creation
     return ListingResponse(**listing)
 
 @app.put("/api/listings/{listing_id}", response_model=ListingResponse)
