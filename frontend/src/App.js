@@ -379,7 +379,7 @@ function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            {selectedCategory && (
+            {selectedCategory && selectedCategory !== 'all' && (
               <Select value={selectedSubcategory || undefined} onValueChange={(value) => setSelectedSubcategory(value || '')}>
                 <SelectTrigger className="w-48">
                   <SelectValue placeholder="Все подкатегории" />
