@@ -346,15 +346,15 @@ function App() {
               </div>
             </div>
 
-            <Select value={selectedCategory} onValueChange={(value) => {
-              setSelectedCategory(value);
+            <Select value={selectedCategory || undefined} onValueChange={(value) => {
+              setSelectedCategory(value || '');
               setSelectedSubcategory('');
             }}>
               <SelectTrigger>
                 <SelectValue placeholder="Все категории" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Все категории</SelectItem>
+                <SelectItem value="all">Все категории</SelectItem>
                 {Object.keys(categories).map((category) => (
                   <SelectItem key={category} value={category}>
                     {category.charAt(0).toUpperCase() + category.slice(1)}
