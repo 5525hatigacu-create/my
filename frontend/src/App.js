@@ -363,12 +363,12 @@ function App() {
               </SelectContent>
             </Select>
 
-            <Select value={selectedCity} onValueChange={setSelectedCity}>
+            <Select value={selectedCity || undefined} onValueChange={(value) => setSelectedCity(value || '')}>
               <SelectTrigger>
                 <SelectValue placeholder="Все города" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Все города</SelectItem>
+                <SelectItem value="all">Все города</SelectItem>
                 {cities.map((city) => (
                   <SelectItem key={city} value={city}>
                     {city}
