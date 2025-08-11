@@ -198,7 +198,10 @@ async def update_listing(listing_id: str, listing_update: ListingUpdate):
     
     # Return updated listing
     updated_listing = listings_collection.find_one({"id": listing_id})
-    updated_listing["id"] = updated_listing.pop("_id", updated_listing.get("id"))
+    # Convert MongoDB ObjectId to string if present
+    if "_id" in updated_listing:
+        updated_listing.pop("_id")  # Remove MongoDB _id
+    # Use the UUID id that was stored during creation
     return ListingResponse(**updated_listing)
 
 @app.delete("/api/listings/{listing_id}")
