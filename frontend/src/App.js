@@ -380,12 +380,12 @@ function App() {
 
           <div className="flex flex-wrap items-center gap-4">
             {selectedCategory && (
-              <Select value={selectedSubcategory} onValueChange={setSelectedSubcategory}>
+              <Select value={selectedSubcategory || undefined} onValueChange={(value) => setSelectedSubcategory(value || '')}>
                 <SelectTrigger className="w-48">
                   <SelectValue placeholder="Все подкатегории" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Все подкатегории</SelectItem>
+                  <SelectItem value="all">Все подкатегории</SelectItem>
                   {categories[selectedCategory]?.map((subcategory) => (
                     <SelectItem key={subcategory} value={subcategory}>
                       {subcategory.charAt(0).toUpperCase() + subcategory.slice(1)}
